@@ -1,0 +1,58 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<app-header />
+
+<main id="main-content" class="dashboard">
+  <app-stat-cards
+    [total]="totalCount()"
+    [pending]="pendingCount()"
+    [inProgress]="inProgressCount()"
+    [completed]="completedCount()"
+  />
+
+  <app-task-controls
+    (searchChange)="onSearch($event)"
+    (statusChange)="onStatusChange($event)"
+  />
+
+  <div class="content-grid">
+    <app-add-task-form class="content-grid__form" />
+
+    <section class="tasks-section" aria-label="Tasks">
+      <div class="tasks-section__header">
+        <h2>Your Tasks</h2>
+        <span class="tasks-count">{{ filteredTasks().length }} showing</span>
+      </div>
+
+      <!-- Announces the result count to screen readers when filtering changes it -->
+      <p class="sr-only" role="status" aria-live="polite">
+        {{ filteredTasks().length }} tasks shown
+      </p>
+
+      @if (loading()) {
+        <p class="state-message">Loading tasks…</p>
+      } @else if (filteredTasks().length === 0) {
+        <div class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">
+            <div class="illus-card">
+              <span class="illus-line"></span>
+              <span class="illus-line short"></span>
+              <span class="illus-check">&#10003;</span>
+            </div>
+            <span class="illus-plus">+</span>
+          </div>
+          <h3 class="empty-title">No tasks found</h3>
+          <p class="empty-subtitle">
+            Try adjusting your search or filters, or add a new task.
+          </p>
+        </div>
+      } @else {
+        <div class="task-grid">
+          @for (task of filteredTasks(); track task.id; let i = $index) {
+            <app-task-card [task]="task" [index]="i + 1" />
+          }
+        </div>
+      }
+    </section>
+  </div>
+</main>

@@ -1,0 +1,41 @@
+<article
+  class="task-card"
+  [class.task-card--high]="task().priority === 'High'"
+  [class.task-card--medium]="task().priority === 'Medium'"
+  [class.task-card--low]="task().priority === 'Low'"
+>
+  <div class="task-card__top">
+    <span class="task-card__number">#{{ index() }}</span>
+    <span class="badge" [class]="statusClass()">{{ task().status }}</span>
+  </div>
+
+  <h3
+    #titleRef
+    class="task-card__title"
+    [matTooltip]="task().title"
+    matTooltipPosition="below"
+    matTooltipClass="title-tooltip"
+    [matTooltipDisabled]="!isTitleTruncated()"
+  >
+    {{ task().title }}
+  </h3>
+
+  <div class="task-card__meta">
+    <mat-icon class="priority-icon" aria-hidden="true">outlined_flag</mat-icon>
+    <span class="priority-badge" [class]="priorityClass()">
+      <span class="sr-only">Priority:</span>{{ task().priority }}
+    </span>
+  </div>
+
+  <div class="task-card__footer">
+    <span class="assignee">
+      <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      <span class="assignee-name">{{ task().assignee }}</span>
+    </span>
+
+    <span class="due-date">
+      <mat-icon aria-hidden="true">calendar_today</mat-icon>
+      <span class="sr-only">Due:</span>{{ task().dueDate | date: 'yyyy-MM-dd' }}
+    </span>
+  </div>
+</article>

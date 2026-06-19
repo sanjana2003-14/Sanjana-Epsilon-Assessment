@@ -1,0 +1,14 @@
+# Normalize line endings to LF in the repository to avoid noisy
+# cross-platform diffs (Windows checks out CRLF locally, stores LF in Git).
+* text=auto eol=lf
+
+# Treat these as binary so Git never tries to normalize them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary

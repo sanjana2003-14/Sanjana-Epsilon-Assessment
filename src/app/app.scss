@@ -1,0 +1,176 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* Content sits below the header on the grey background. */
+.dashboard {
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Two-column body: Add Task panel (left) + task grid (right) */
+.content-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+// .tasks-section {
+//   background: #fff;
+//   border: 1px solid #eef0f4;
+//   border-radius: 16px;
+//   padding: 1.25rem 1.5rem 1.75rem;
+//   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+// }
+
+/* Tablet & below: stack the form above the task list */
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tasks-section__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.tasks-section__header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.tasks-count {
+  font-size: 0.8rem;
+  color: mediumblue;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.state-message {
+  color: #6b7280;
+  font-size: 0.9rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+/* Empty state (no tasks / no search results) — shown inside a white card */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #fff;
+  border: 1px solid #eef0f4;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.empty-illustration {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.illus-card {
+  position: relative;
+  width: 120px;
+  height: 80px;
+  background: #eef2fb;
+  border: 1px solid #e0e7f3;
+  border-radius: 12px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.illus-line {
+  height: 7px;
+  width: 100%;
+  border-radius: 4px;
+  background: #cdd7ea;
+}
+.illus-line.short {
+  width: 60%;
+}
+
+.illus-check {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #cdd7ea;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.illus-plus {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.35);
+}
+
+.empty-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.empty-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  max-width: 260px;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    margin-top: 1.25rem;
+    padding: 0 1rem 2rem;
+  }
+  .tasks-section {
+    padding: 1rem 1rem 1.5rem;
+  }
+  /* Force a single column so cards never overflow on small phones. */
+  .task-grid {
+    grid-template-columns: 1fr;
+  }
+  .content-grid {
+    gap: 1rem;
+  }
+}

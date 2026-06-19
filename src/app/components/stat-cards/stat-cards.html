@@ -1,0 +1,33 @@
+<section class="stat-cards" aria-label="Task summary">
+  <div class="stat-card">
+    <span class="stat-icon icon-total"><mat-icon>format_list_bulleted</mat-icon></span>
+    <div class="stat-text">
+      <span class="stat-value">{{ total() }}</span>
+      <span class="stat-label">Total Tasks</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-icon icon-pending"><mat-icon>schedule</mat-icon></span>
+    <div class="stat-text">
+      <span class="stat-value">{{ pending() }}</span>
+      <span class="stat-label">Pending</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-icon icon-progress"><mat-icon>autorenew</mat-icon></span>
+    <div class="stat-text">
+      <span class="stat-value">{{ inProgress() }}</span>
+      <span class="stat-label">In Progress</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-icon icon-completed"><mat-icon>check_circle</mat-icon></span>
+    <div class="stat-text">
+      <span class="stat-value">{{ completed() }}</span>
+      <span class="stat-label">Completed</span>
+    </div>
+  </div>
+</section>

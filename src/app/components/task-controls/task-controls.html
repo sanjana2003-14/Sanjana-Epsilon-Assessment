@@ -1,0 +1,33 @@
+<section class="task-controls" aria-label="Search and filter tasks">
+  <div class="control control--search">
+    <label for="task-search" class="control-label">Search Tasks</label>
+    <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+      <input
+        id="task-search"
+        matInput
+        type="text"
+        placeholder="Search by title..."
+        [formControl]="searchControl"
+      />
+    </mat-form-field>
+  </div>
+
+  <div class="control control--status">
+    <label for="status-filter" class="control-label">Filter by Status</label>
+    <div class="status-row">
+      <mat-icon class="filter-icon" aria-hidden="true">filter_list</mat-icon>
+      <mat-form-field appearance="outline" class="status-field" subscriptSizing="dynamic">
+        <mat-select
+          id="status-filter"
+          [formControl]="statusControl"
+          aria-label="Filter tasks by status"
+        >
+          @for (option of statusOptions; track option) {
+            <mat-option [value]="option">{{ option }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+</section>

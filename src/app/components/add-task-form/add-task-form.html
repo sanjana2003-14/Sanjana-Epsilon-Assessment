@@ -1,0 +1,98 @@
+<section class="add-task" aria-labelledby="add-task-heading">
+  <header class="add-task__header">
+    <span class="add-task__icon" aria-hidden="true">
+      <mat-icon>fact_check</mat-icon>
+    </span>
+    <h2 id="add-task-heading">Add Task</h2>
+    <p>Create a new task for your team</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-field">
+      <label for="title" class="field-label">Title</label>
+      <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
+        <input
+          id="title"
+          matInput
+          required
+          formControlName="title"
+          placeholder="What needs to be done?"
+        />
+        @if (form.controls.title.hasError('required') && form.controls.title.touched) {
+          <mat-error>Title is required.</mat-error>
+        } @else if (form.controls.title.hasError('minlength')) {
+          <mat-error>Title must be at least 3 characters.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-field">
+      <label id="status-label" class="field-label">Status</label>
+      <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
+        <mat-select formControlName="status" required aria-labelledby="status-label">
+          @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ status }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-field">
+      <label id="priority-label" class="field-label">Priority</label>
+      <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
+        <mat-select formControlName="priority" required aria-labelledby="priority-label">
+          @for (priority of priorities; track priority) {
+            <mat-option [value]="priority">{{ priority }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-field">
+      <label for="assignee" class="field-label">Assignee</label>
+      <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
+        <input
+          id="assignee"
+          matInput
+          required
+          formControlName="assignee"
+          placeholder="Team member name"
+        />
+        @if (form.controls.assignee.hasError('required') && form.controls.assignee.touched) {
+          <mat-error>Assignee is required.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-field">
+      <label for="dueDate" class="field-label">Due Date</label>
+      <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
+        <input
+          id="dueDate"
+          matInput
+          required
+          [min]="today"
+          [matDatepicker]="picker"
+          formControlName="dueDate"
+          placeholder="dd/mm/yyyy"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+        @if (form.controls.dueDate.hasError('required') && form.controls.dueDate.touched) {
+          <mat-error>Due date is required.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      class="submit-btn"
+      [disabled]="form.invalid"
+    >
+      <mat-icon>add</mat-icon>
+      Add Task
+    </button>
+  </form>
+</section>

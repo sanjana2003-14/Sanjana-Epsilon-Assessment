@@ -1,0 +1,195 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.task-card {
+  background: #fff;
+  border: 1px solid #eef0f4;
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Priority accent on the left edge */
+.task-card--high {
+  border-left: 4px solid #dc2626; /* red */
+}
+.task-card--medium {
+  border-left: 4px solid #f97316; /* light orange */
+}
+.task-card--low {
+  border-left: 4px solid #9ca3af; /* grey */
+}
+
+.task-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.task-card__number {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.task-card__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.35;
+
+  /* Clamp to a maximum of 2 lines; overflow is hidden and an ellipsis shows. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  /* Always reserve 2 lines of height so 1-line and 2-line titles align the
+     priority, assignee and date rows across cards. */
+  min-height: calc(1.35em * 2);
+}
+
+/* Status badge */
+.badge {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge--pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+.badge--in-progress {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.badge--completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Priority */
+.task-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.priority-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #9ca3af;
+}
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.priority-badge.priority--high {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+.priority-badge.priority--medium {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #f97316;
+}
+.priority-badge.priority--low {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #6b7280;
+}
+
+/* Footer: assignee + due date */
+.task-card__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 0.2rem;
+}
+
+.assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.assignee-name {
+  font-size: 0.82rem;
+  color: #4b5563;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Visually-hidden helper text for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
