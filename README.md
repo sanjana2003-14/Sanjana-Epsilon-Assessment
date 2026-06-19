@@ -104,4 +104,4 @@ I spent about 3 hours to complete this assignment
 
 ## AI usage
 
-I used Claude as a pair-programming aid while building this. It helped me plan the work in steps, scaffold some of the boilerplate (model, service, components, SCSS), talk through the approach and the API enrichment idea, and draft this README. I reviewed everything that went in — the architecture choices were deliberate, not just copy-paste.
+I used Claude as a pair-programming aid while building this. It helped me plan the work in steps, scaffold some of the boilerplate (model, service, components, SCSS), talk through the approach and the API enrichment idea, and draft this README. I reviewed everything that went in — the architecture choices were deliberate, not just copy-paste.# Epsilon-Assessment
